@@ -1,0 +1,21 @@
+# Build artifacts (PyInstaller output — rebuild with build.bat)
+/build/
+/dist/
+__pycache__/
+*.pyc
+
+# Reports the app itself generates when run from this folder
+SystemRepair_*.txt
+
+# Editors / OS cruft
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Python environments, if anyone sets one up here
+.venv/
+venv/
+env/
+*.env

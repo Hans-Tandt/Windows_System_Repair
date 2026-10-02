@@ -1,0 +1,49 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste personal data (usernames, paths with your name, serial numbers). Remove it from any report text first.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown in the window title, e.g. v1.22
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: e.g. Windows 11 Pro 25H2, build 26200
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How are you running it?
+      options:
+        - The .exe from Releases
+        - From source (py system_repair.py)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Which steps were ticked, what you clicked.
+  - type: textarea
+    id: log
+    attributes:
+      label: Relevant log or report lines
+      description: From the app's log window or the saved SystemRepair_*.txt report. Remove anything personal.
+      render: text

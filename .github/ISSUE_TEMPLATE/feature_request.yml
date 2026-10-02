@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement or a new repair step
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like the app to do?
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Is it safe and reversible?
+      description: If it changes Windows settings, how can the user undo it? Please link any Microsoft documentation you relied on.
