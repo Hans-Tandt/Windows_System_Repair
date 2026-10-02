@@ -8,6 +8,10 @@ No installer, no third-party dependencies, single Python file. Runs on Windows 1
 
 You tick the boxes you want, then the tool runs them in order and shows live progress (spinner + percentage per step, a wrench animation for the whole run) and a final summary — "100% clean" or a list of what was repaired — plus a report file saved to your Desktop.
 
+## Screenshot
+
+![System Repair Assistant main window](Screenshots/Main.jpg)
+
 ## Features
 
 - **DISM component-store checks**: analyze, cleanup, and restore health.
