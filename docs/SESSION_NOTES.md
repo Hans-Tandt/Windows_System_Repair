@@ -3,7 +3,7 @@
 **Date:** 2026-07-05 (session close)
 **Author:** Hans Tandt (with Claude)
 **Project:** Windows one-click repair tool (Python/tkinter → single .exe)
-**Current version:** v1.22
+**Current version:** v1.24
 
 This file is written to be a self-contained handoff: a fresh session with no
 memory of this conversation should be able to read this document plus the
@@ -51,7 +51,8 @@ Original manual routine:
 | `tests\test_v118_startup_watch.py` | v1.18 Startup Watch step: ISO-8601 duration parsing + friendly repeat strings; scheduled-task trigger detection (boot/logon/idle/daily, the "sneaky" repeating-one-time-trigger case, disabled triggers/tasks, malformed XML); `get_autostart_services()` against a scratch registry subtree (Start=0/2 included, 3/4 excluded); `get_autostart_scheduled_tasks()` with `_run_quiet` mocked; `run_startup_watch()`'s baseline-then-diff behavior across 4 simulated runs; `build_summary()` integration (new items break the clean verdict, baseline-only doesn't, needs_reboot never set); STEPS placement/default/translations. |
 | `tests\test_v119_report_buttons.py` | v1.19 Open Report/Copy Summary buttons (replaces the removed `test_v112_report_actions.py`): hidden until a report exists; appear next to Quit (pack order proves the left-to-right layout) with no popup Toplevel; Open Report calls `os.startfile`, Copy Summary copies the exact text and flashes its own label; a new run hides both again; language switching; the needs_reboot routing is unchanged; confirms the old dialog/keys are actually gone, not just unreachable. |
 | `tests\test_v120_search_service_restart.py` | v1.20 Windows Search SERVICE restart (not just the UI process): exact command order (stop wsearch → start wsearch → ~2s wait → taskkill both UI processes), the exact `net stop/start wsearch` command lines, progress milestones, log/summary wording, and that `restart=False` never touches the service at all. |
-| `tests\test_v122_wrench_vector_revert.py` | v1.22 wrench revert (replaces the removed `test_v114_wrench_photos.py`): rotation/projection math, asymmetric head/gear-tick/highlight geometry, widget-level shading + foreshortening (quarter-turn narrows, half-turn returns to full width), breathing's first tick draws at the neutral scale (no jump), the clean-finish pulse settles on the exact GOOD colour, `start()` integration, and confirms the removed photo mechanism (`WRENCH_FRAMES_B64`, `_decode_wrench_frames`, etc.) is actually gone. |
+| `tests\test_v123_wrench_frames.py` | v1.23 3D wrench: the five embedded frame sets and their counts, every frame decodes with a transparent background and a solid body, one image item on the canvas, idle sway starts on the centre frame (no jump), spin cycles and wraps, parking/colour per stop colour, the gold-to-green crossfade, `start()` integration, and that the old vector drawing is gone. |
+| `tests\test_v124_stop_button.py` | v1.24 Stop button: `RunControl` kills a real (harmless) child process and its tree, a command attached after Stop is killed at once, the Defender scanner is only killed by image name (command recorded, never run), the worker skips remaining steps, never cuts a settings step off half-way, never reports a stopped run as clean, window states (disabled idle, active during a run, 'Stopping…', reset after), confirm box, translations and Info panel in 4 languages. |
 | `Thio-Background-App-Notifier-master\` | Reference-only: Hans-supplied AGPLv3 C#/.NET WinForms source (not part of this app, not built/shipped) for a separate startup-service/scheduled-task watcher tool — see the v1.17 session-notes entry for what's reusable (concepts only, not code, per AGPL) if this becomes a future feature. |
 
 **Running the tests:** each file is standalone (`py tests\test_v16.py`, etc.)
@@ -1621,6 +1622,61 @@ public repo, both handled this step:
   templates, first commit, repo creation, and the release) hasn't happened
   yet — this step only cleared the two content blockers the privacy scan
   raised.
+
+### v1.23 (current — new 3D wrench, original artwork)
+Hans found the hand-drawn vector wrench of v1.22 "extremely ugly" (Tk's canvas has no anti-aliasing, so
+it was jagged and blobby). The photo version of v1.14-v1.21 could not come back — its source video's
+rights were unclear — so the replacement had to be artwork Hans owns.
+
+- **First attempt, dropped:** a wrench modelled in code (signed-distance functions, ray-marched, lit
+  like metal). Technically clean and smooth, but Hans judged the shape "deformed". Not published.
+- **What worked:** Hans generated his own wrench with Grok Imagine from his own prompts. Lessons:
+  - A mirror-polished gold wrench on a grey studio background could not be cut out: the polished head
+    reflected the grey background (same colour), so a colour key ate the jaws and left holes.
+  - The fix was in the prompt, not the code: **satin/matte finish + a flat pure-green background +
+    no floor, shadow or glow**. That cuts out cleanly (green is unmixed from edge pixels, so there is
+    no halo, and the hanging hole and worm-gear window are really transparent).
+- **`tools/make_wrench_frames.py`** (build-time only; needs ffmpeg, numpy, scipy, Pillow): extracts the
+  video frames, keys out the green, aligns every frame on the handle axis (the head swings, the handle
+  does not), crops to a common box, scales to 300 px tall, builds recoloured copies (muted steel for
+  idle, green for a clean finish), quantises the PNGs to 200 colours (about 4-6 KB each) and writes
+  them into `system_repair.py` between the `WRENCH FRAMES BEGIN/END` markers (`embed` command).
+  The raw Grok files live in `Wrench\` (git-ignored, not published).
+- **Frame sets:** `spin` (32 frames = one full turn; the video turns once every ~91 frames), `sway_gold`
+  / `sway_steel` / `sway_green` (5 frames, -8..+8 degrees), `pulse` (6 gold-to-green crossfade frames).
+  About 310 KB of PNG, 650 KB for `system_repair.py` in total.
+- **Behaviour kept from earlier versions:** idle (grey, now a gentle sway instead of the old size
+  wobble), spin while running, gold when issues were found, gold-to-green crossfade then green on a
+  clean finish. The colour language is real recoloured frames, not the border glow of v1.14.
+- Tests: `test_v122_wrench_vector_revert.py` deleted (it tested the removed vector code),
+  `test_v123_wrench_frames.py` added, `test_v19_polish.py` updated.
+
+### v1.24 (current — Stop button)
+Hans started a repair to look at the new wrench and noticed there was no way to stop it.
+
+- **Design: what may be cut off.** A repair that is interrupted at the wrong moment can leave Windows
+  half-changed, so Stop is deliberately not "kill everything":
+  - DISM, SFC, CHKDSK, DNS flush (commands run through `run_command_stream`): the process **tree** is
+    killed at once (`taskkill /T /F`; DISM starts child processes).
+  - Defender quick scan: killed by image name (`MpCmdRun.exe`, named in the step's `stop_image`).
+  - Windows Update reset, search fix, temp/empty-folder cleanup, Startup Watch, diagnostics: **never
+    interrupted** — they are short, and stopping the WU reset between "stop services" and "restart
+    services" would leave services off. The worker just stops before the next step.
+  - Pressing Stop during the very last step changes nothing: the run was complete.
+- **`RunControl`** is shared between the window and the worker thread. Gotcha found by the tests: the
+  worker can see a killed command end a split second before the Stop thread has finished recording
+  the kill, so "cancelled" is now recorded *before* the `taskkill` runs.
+- **Honest reporting:** `build_summary(results, stopped, cancelled, total)` adds "RUN STOPPED BY USER —
+  n of m step(s) completed" and names the cancelled step; a stopped run is never "100% CLEAN", never
+  shows 100 %, and the wrench parks in gold. A needed reboot (WU reset finished before the Stop) is
+  still recommended.
+- **UI:** a dark-red Stop button next to Start (disabled and grey when idle), a confirm box, a
+  "Stopping…" state, translated in EN/NL/FR/DE; the Info panel's "how to use it" mentions it (the
+  lesson of the v1.12 addendum: the Info text is easy to forget).
+- Known, unchanged: `run_command_stream` reads in 64-byte chunks, so a command that prints very little
+  can show its lines a little late. Not a problem for DISM/SFC/CHKDSK, which print constantly.
+- Tests: `test_v124_stop_button.py` (76 assertions, real child processes). Whole suite: 16 files,
+  784 assertions.
 
 ---
 

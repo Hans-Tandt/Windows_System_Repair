@@ -39,7 +39,7 @@ app._start_wrench_spin()
 check(app._breathe_job is None, "starting the spin stops idle breathing")
 app._stop_wrench_spin(sr.ACCENT)   # non-clean finish: no pulse, breathing resumes directly
 check(app._breathe_job is not None, "breathing resumes after a non-clean stop")
-check(app._wrench_angle == 0, "wrench parks at angle 0")
+check(app._wrench_frame_idx == 0, "wrench parks on the front-facing frame")
 
 # ---- clean-finish colour pulse: amber -> green, then breathing resumes ---
 app._start_wrench_spin()
@@ -52,10 +52,11 @@ i = 1
 while app._pulse_job is not None and i < 20:
     app.after_cancel(app._pulse_job)
     app._pulse_job = None
-    app._pulse_wrench_color(sr.ACCENT, sr.GOOD, 8, sr.GOOD, i=i)
+    app._pulse_wrench(i)
     i += 1
-fills = {app.wrench_canvas.itemcget(i, "fill") for i in app.wrench_canvas.find_all()}
-check(sr.GOOD in fills, f"pulse settles on the GOOD colour (canvas fills: {fills})")
+shown = app.wrench_canvas.itemcget(app._wrench_image_id, "image")
+check(shown == str(app._wrench_photos["sway_green"][2]),
+      "pulse settles on the green wrench")
 check(app._breathe_job is not None, "breathing resumes once the pulse has settled")
 
 app.destroy()

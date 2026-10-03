@@ -19,3 +19,6 @@ Thumbs.db
 venv/
 env/
 *.env
+
+# Raw source files for the wrench animation (kept local, not published)
+/Wrench/
