@@ -2,6 +2,12 @@
 
 All notable changes to System Repair Assistant are documented here, newest first.
 
+## v1.25 — Diagnostics explains failed Windows updates
+
+- Diagnostics now also finds Windows updates that failed to install in the last 30 days. It reads the current `CBS.log` and the rotated `CbsPersist_*.log` files, because Windows often moves the failure out of `CBS.log` right away.
+- For error 0x800f081f ("source files missing") it names the missing language files, for example English (United Kingdom), and tells you how to fix it: add that language in Settings, then retry the update. Otherwise it points to Settings > System > Recovery > Fix problems using Windows Update.
+- The advice also appears in the final dialog, in all four languages. A failed update means the run is no longer reported as "100% clean".
+
 ## v1.24 — Stop button
 
 - New **Stop** button next to Start, active only while a repair is running. It asks for confirmation, then cancels the running DISM, SFC or CHKDSK command (and the Defender quick scan) at once and skips the remaining steps.

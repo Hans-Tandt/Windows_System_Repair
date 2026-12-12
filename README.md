@@ -31,6 +31,8 @@ You tick the boxes you want, then the tool runs them in order and shows live pro
 
 Grab the latest `.exe` from the [Releases](../../releases) page — no installation, no dependencies, just run it.
 
+The `.exe` is not code-signed, so Windows SmartScreen may warn the first time you run it. Each release lists the SHA-256 checksum of the zip so you can verify the download (`Get-FileHash` in PowerShell). If you prefer, run it from source or build the `.exe` yourself (see below).
+
 ## Run from source
 
 Requirements: Windows 10/11, Python 3.9+ (tkinter is included in a standard Python install). No third-party packages are needed to run it.

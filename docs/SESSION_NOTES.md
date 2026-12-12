@@ -3,7 +3,7 @@
 **Date:** 2026-07-05 (session close)
 **Author:** Hans Tandt (with Claude)
 **Project:** Windows one-click repair tool (Python/tkinter → single .exe)
-**Current version:** v1.24
+**Current version:** v1.25
 
 This file is written to be a self-contained handoff: a fresh session with no
 memory of this conversation should be able to read this document plus the
@@ -53,6 +53,7 @@ Original manual routine:
 | `tests\test_v120_search_service_restart.py` | v1.20 Windows Search SERVICE restart (not just the UI process): exact command order (stop wsearch → start wsearch → ~2s wait → taskkill both UI processes), the exact `net stop/start wsearch` command lines, progress milestones, log/summary wording, and that `restart=False` never touches the service at all. |
 | `tests\test_v123_wrench_frames.py` | v1.23 3D wrench: the five embedded frame sets and their counts, every frame decodes with a transparent background and a solid body, one image item on the canvas, idle sway starts on the centre frame (no jump), spin cycles and wraps, parking/colour per stop colour, the gold-to-green crossfade, `start()` integration, and that the old vector drawing is gone. |
 | `tests\test_v124_stop_button.py` | v1.24 Stop button: `RunControl` kills a real (harmless) child process and its tree, a command attached after Stop is killed at once, the Defender scanner is only killed by image name (command recorded, never run), the worker skips remaining steps, never cuts a settings step off half-way, never reports a stopped run as clean, window states (disabled idle, active during a run, 'Stopping…', reset after), confirm box, translations and Info panel in 4 languages. |
+| `tests\test_v125_update_diag.py` | v1.25 failed-update diagnostics: a 0x800f081f failure in a rotated CbsPersist log and in CBS.log (real-format lines), missing en-GB language files named, S_OK and 0x00000bc2 not counted, failures older than 30 days ignored, other error codes get generic advice, missing CBS folder handled, dialog hint in EN/NL/FR/DE. |
 | `Thio-Background-App-Notifier-master\` | Reference-only: Hans-supplied AGPLv3 C#/.NET WinForms source (not part of this app, not built/shipped) for a separate startup-service/scheduled-task watcher tool — see the v1.17 session-notes entry for what's reusable (concepts only, not code, per AGPL) if this becomes a future feature. |
 
 **Running the tests:** each file is standalone (`py tests\test_v16.py`, etc.)
@@ -1677,6 +1678,29 @@ Hans started a repair to look at the new wrench and noticed there was no way to 
   can show its lines a little late. Not a problem for DISM/SFC/CHKDSK, which print constantly.
 - Tests: `test_v124_stop_button.py` (76 assertions, real child processes). Whole suite: 16 files,
   784 assertions.
+
+### v1.25 (current — Diagnostics explains failed Windows updates)
+Hans: the December 2026 cumulative update (KB5143579) kept failing with 0x800f081f, and running the app
+(WU reset, DISM) changed nothing.
+
+- **Real cause, from the logs:** not corruption (DISM's own repair pass found 0 corruptions). The update
+  needed the base (10.0.26100.1) **en-GB language resource** components — "Could not find
+  ...Resources, version 10.0.26100.1, ... culture 'en-GB'" — but the PC is en-US only. Leftover
+  registration of an English (UK) language pack whose files are gone. Nothing the app's repair steps
+  can fix; the fix is to add English (United Kingdom) in Settings and retry, or Settings > System >
+  Recovery > Fix problems using Windows Update (in-place reinstall, keeps files and apps).
+- **Why the app missed it:** Diagnostics read only the tail of the *current* CBS.log and only looked for
+  "cannot repair member file". Windows had rotated the failure into `CbsPersist_*.log` within minutes,
+  and later deleted those files altogether.
+- **Change:** `scan_update_failures()` reads CBS.log + the 4 newest `CbsPersist_*.log` (last 30 days),
+  finds "Exec: Processing complete ... Identifier: KBxxxx [HRESULT = 0x8...]" failures and the
+  "Could not find <component> ... culture 'xx-YY'" lines. The diag output gets `UpdateFail=` and
+  `MissingLang=`; the summary names the language ("English (United Kingdom) [en-GB]") and breaks the
+  clean verdict; the final dialog adds translated advice (`hint_update_lang` / `hint_update_failed`).
+  Compressed `.cab` persist logs are not read (stdlib cannot open them).
+- **Gotcha while checking this PC:** PowerShell's `Get-PSDrive C` reported 0 GB free (empty value when not
+  elevated); `Get-Volume` gave the real 509 GB. Use Get-Volume.
+- Tests: `test_v125_update_diag.py` (31 assertions). Whole suite: 17 files, 815 assertions.
 
 ---
 

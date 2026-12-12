@@ -123,7 +123,7 @@ except ImportError:                    # still imports on Linux for testing
     winreg = None
 
 APP_NAME    = "System Repair Assistant"
-APP_VERSION = "1.24"
+APP_VERSION = "1.25"
 APP_AUTHOR  = "Hans Tandt"
 
 # ------------------------------- theme -------------------------------------
@@ -265,6 +265,45 @@ TR = {
               "Einstellungen ändern, werden nie mittendrin abgebrochen: Sie werden zuerst "
               "beendet. Die übrigen Schritte werden übersprungen, und Sie können sie später "
               "erneut ausführen."},
+    "hint_update_lang": {
+        "en": "\n\nA Windows update could not install because the language files for "
+              "{langs} are missing. Fix: Settings > Time & language > Language & region > "
+              "Add a language, add {langs}, then retry the update (you can remove the "
+              "language again afterwards). If that does not help: Settings > System > "
+              "Recovery > Fix problems using Windows Update (keeps your files and apps).",
+        "nl": "\n\nEen Windows-update kon niet worden geïnstalleerd omdat de taalbestanden "
+              "voor {langs} ontbreken. Oplossing: Instellingen > Tijd en taal > Taal en "
+              "regio > Een taal toevoegen, voeg {langs} toe en probeer de update opnieuw "
+              "(u kunt de taal daarna weer verwijderen). Helpt dat niet: Instellingen > "
+              "Systeem > Herstel > Problemen oplossen met Windows Update (uw bestanden en "
+              "apps blijven behouden).",
+        "fr": "\n\nUne mise à jour Windows n'a pas pu s'installer car les fichiers de "
+              "langue pour {langs} sont manquants. Solution : Paramètres > Heure et langue > "
+              "Langue et région > Ajouter une langue, ajoutez {langs}, puis relancez la mise "
+              "à jour (vous pourrez supprimer la langue ensuite). Si cela ne suffit pas : "
+              "Paramètres > Système > Récupération > Résoudre les problèmes à l'aide de "
+              "Windows Update (vos fichiers et applications sont conservés).",
+        "de": "\n\nEin Windows-Update konnte nicht installiert werden, weil die "
+              "Sprachdateien für {langs} fehlen. Lösung: Einstellungen > Zeit und Sprache > "
+              "Sprache und Region > Sprache hinzufügen, {langs} hinzufügen und das Update "
+              "erneut versuchen (die Sprache können Sie danach wieder entfernen). Hilft das "
+              "nicht: Einstellungen > System > Wiederherstellung > Probleme mit Windows "
+              "Update beheben (Ihre Dateien und Apps bleiben erhalten)."},
+    "hint_update_failed": {
+        "en": "\n\nA Windows update could not install (error {code}). Retry it now. If it "
+              "keeps failing: Settings > System > Recovery > Fix problems using Windows "
+              "Update (keeps your files and apps).",
+        "nl": "\n\nEen Windows-update kon niet worden geïnstalleerd (fout {code}). Probeer "
+              "het nu opnieuw. Blijft het mislukken: Instellingen > Systeem > Herstel > "
+              "Problemen oplossen met Windows Update (uw bestanden en apps blijven behouden).",
+        "fr": "\n\nUne mise à jour Windows n'a pas pu s'installer (erreur {code}). "
+              "Relancez-la maintenant. Si l'échec persiste : Paramètres > Système > "
+              "Récupération > Résoudre les problèmes à l'aide de Windows Update (vos "
+              "fichiers et applications sont conservés).",
+        "de": "\n\nEin Windows-Update konnte nicht installiert werden (Fehler {code}). "
+              "Versuchen Sie es jetzt erneut. Schlägt es weiter fehl: Einstellungen > "
+              "System > Wiederherstellung > Probleme mit Windows Update beheben (Ihre "
+              "Dateien und Apps bleiben erhalten)."},
     "reboot_report": {
         "en": "\n\nA report was saved to:\n{path}",
         "nl": "\n\nEr is een rapport opgeslagen in:\n{path}",
@@ -480,7 +519,8 @@ TR = {
             "WHAT IT CAN DO\n"
             "• Check and repair Windows' core system files (DISM and SFC).\n"
             "• Check your hard disk for errors (CHKDSK).\n"
-            "• Repair Windows Update when updates keep failing.\n"
+            "• Repair Windows Update when updates keep failing, and explain why an update "
+            "would not install (for example missing language files).\n"
             "• Fix the search box when it stays blank or is slow to open.\n"
             "• Run a Windows Defender quick scan.\n"
             "• Delete temporary files and empty leftover folders to free up space.\n"
@@ -519,7 +559,8 @@ TR = {
             "WAT ZE KAN DOEN\n"
             "• De kernsysteembestanden van Windows controleren en herstellen (DISM en SFC).\n"
             "• Uw harde schijf op fouten controleren (CHKDSK).\n"
-            "• Windows Update herstellen wanneer updates blijven mislukken.\n"
+            "• Windows Update herstellen wanneer updates blijven mislukken, en uitleggen "
+            "waarom een update niet installeert (bijvoorbeeld ontbrekende taalbestanden).\n"
             "• Het zoekvak herstellen wanneer het leeg blijft of traag opent.\n"
             "• Een snelle Windows Defender-scan uitvoeren.\n"
             "• Tijdelijke bestanden en lege restmappen verwijderen om ruimte vrij te maken.\n"
@@ -560,7 +601,9 @@ TR = {
             "CE QU'ELLE PEUT FAIRE\n"
             "• Vérifier et réparer les fichiers système essentiels de Windows (DISM et SFC).\n"
             "• Vérifier les erreurs de votre disque dur (CHKDSK).\n"
-            "• Réparer Windows Update lorsque les mises à jour échouent sans cesse.\n"
+            "• Réparer Windows Update lorsque les mises à jour échouent sans cesse, et expliquer "
+            "pourquoi une mise à jour ne s'installe pas (par exemple des fichiers de langue "
+            "manquants).\n"
             "• Corriger la zone de recherche quand elle reste vide ou lente à ouvrir.\n"
             "• Lancer une analyse rapide Windows Defender.\n"
             "• Supprimer les fichiers temporaires et les dossiers vides pour libérer de l'espace.\n"
@@ -603,7 +646,9 @@ TR = {
             "WAS SIE KANN\n"
             "• Die zentralen Systemdateien von Windows prüfen und reparieren (DISM und SFC).\n"
             "• Ihre Festplatte auf Fehler prüfen (CHKDSK).\n"
-            "• Windows Update reparieren, wenn Updates immer wieder fehlschlagen.\n"
+            "• Windows Update reparieren, wenn Updates immer wieder fehlschlagen, und erklären, "
+            "warum sich ein Update nicht installieren lässt (zum Beispiel fehlende "
+            "Sprachdateien).\n"
             "• Das Suchfeld beheben, wenn es leer bleibt oder langsam öffnet.\n"
             "• Eine Windows Defender-Schnellsuche ausführen.\n"
             "• Temporäre Dateien und leere Restordner löschen, um Platz freizugeben.\n"
@@ -1088,16 +1133,20 @@ TR = {
               "Aufgaben."},
     "tip_diag": {
         "en": "Read-only summary of SetupDiag results and recent CBS.log entries, "
-              "if present. Makes no changes. Fast.",
+              "if present, including Windows updates that failed to install and the "
+              "likely cause. Makes no changes. Fast.",
         "nl": "Alleen-lezen samenvatting van SetupDiag-resultaten en recente "
-              "CBS.log-vermeldingen, indien aanwezig. Brengt geen wijzigingen aan. "
-              "Snel.",
+              "CBS.log-vermeldingen, indien aanwezig, inclusief Windows-updates die "
+              "niet konden worden geïnstalleerd en de waarschijnlijke oorzaak. Brengt "
+              "geen wijzigingen aan. Snel.",
         "fr": "Résumé en lecture seule des résultats SetupDiag et des entrées "
-              "récentes de CBS.log, le cas échéant. N'apporte aucune "
-              "modification. Rapide.",
+              "récentes de CBS.log, le cas échéant, y compris les mises à jour "
+              "Windows qui n'ont pas pu s'installer et leur cause probable. "
+              "N'apporte aucune modification. Rapide.",
         "de": "Schreibgeschützte Zusammenfassung der SetupDiag-Ergebnisse und "
-              "aktueller CBS.log-Einträge, falls vorhanden. Nimmt keine "
-              "Änderungen vor. Schnell."},
+              "aktueller CBS.log-Einträge, falls vorhanden, einschließlich "
+              "Windows-Updates, die nicht installiert werden konnten, und der "
+              "wahrscheinlichen Ursache. Nimmt keine Änderungen vor. Schnell."},
 }
 
 
@@ -1406,12 +1455,87 @@ def clean_temp_files(log, progress, temp_dirs=None):
 
 # ----------------------------------------------------------------------------
 # Built-in step: diagnostics (read-only). Reads the SetupDiag results that
-# Windows Setup writes automatically after a failed feature update, and scans
-# the tail of CBS.log for files SFC could not repair. Fixes nothing itself —
-# it makes the report explain WHY something failed.
+# Windows Setup writes automatically after a failed feature update, scans the
+# tail of CBS.log for files SFC could not repair, and looks for Windows updates
+# that failed to install. Fixes nothing itself — it makes the report explain
+# WHY something failed.
+#
+# Update failures: Windows rotates CBS.log into CbsPersist_*.log files, often
+# right after the failure, so the recent persist logs are read too. A cumulative
+# update that fails with 0x800f081f (CBS_E_SOURCE_MISSING) logs one
+# "Could not find <component> ... culture '<xx-YY>'" line per missing file;
+# when those are language resources, the fix is to add that language again.
 # ----------------------------------------------------------------------------
 
-def run_diagnostics(log, progress, windir=None):
+UPDATE_LOG_DAYS = 30           # only report update failures this recent
+UPDATE_LOG_FILES = 4           # newest CbsPersist_*.log files to read
+
+LANG_NAMES = {
+    "en-GB": "English (United Kingdom)", "en-US": "English (United States)",
+    "nl-NL": "Dutch (Netherlands)", "nl-BE": "Dutch (Belgium)",
+    "fr-FR": "French (France)", "fr-BE": "French (Belgium)",
+    "de-DE": "German (Germany)", "de-AT": "German (Austria)", "de-CH": "German (Switzerland)",
+    "es-ES": "Spanish (Spain)", "it-IT": "Italian (Italy)", "pt-PT": "Portuguese (Portugal)",
+    "pt-BR": "Portuguese (Brazil)", "pl-PL": "Polish", "sv-SE": "Swedish",
+}
+
+_RE_UPDATE_DONE = re.compile(
+    r"Exec: Processing complete\..*?Identifier: (KB\d+) \[HRESULT = (0x[0-9a-fA-F]{8})")
+_RE_MISSING = re.compile(
+    r"Could not find (\S+), version [\d.]+.*?culture (?:\[l:\d+\]'([A-Za-z]{2,3}-[A-Za-z]{2,4})'|neutral)")
+
+
+def _cbs_log_files(cbs_dir, now):
+    files = []
+    cur = os.path.join(cbs_dir, "CBS.log")
+    if os.path.isfile(cur):
+        files.append(cur)
+    try:
+        persist = [os.path.join(cbs_dir, n) for n in os.listdir(cbs_dir)
+                   if n.lower().startswith("cbspersist_") and n.lower().endswith(".log")]
+    except OSError:
+        persist = []
+    cutoff = now.timestamp() - UPDATE_LOG_DAYS * 86400
+    persist = [f for f in persist if os.path.getmtime(f) >= cutoff]
+    persist.sort(key=os.path.getmtime, reverse=True)
+    return files + persist[:UPDATE_LOG_FILES]
+
+
+def scan_update_failures(cbs_dir, now=None):
+    """Returns (failures, missing): failures = [(date, code, kb)], newest last;
+    missing = {culture or "": [component, ...]} for the "Could not find" lines."""
+    now = now or datetime.now()
+    cutoff = now.timestamp() - UPDATE_LOG_DAYS * 86400
+    failures, missing = [], {}
+    for path in _cbs_log_files(cbs_dir, now):
+        try:
+            with open(path, "rb") as f:
+                for raw in f:
+                    if b"Processing complete" not in raw and b"Could not find" not in raw:
+                        continue
+                    line = raw.decode("utf-8", errors="ignore")
+                    try:
+                        stamp = datetime.strptime(line[:19], "%Y-%m-%d %H:%M:%S")
+                    except ValueError:
+                        continue
+                    if stamp.timestamp() < cutoff:
+                        continue
+                    m = _RE_UPDATE_DONE.search(line)
+                    if m and m.group(2).lower().startswith("0x8"):
+                        failures.append((stamp, m.group(2).lower(), m.group(1)))
+                        continue
+                    m = _RE_MISSING.search(line)
+                    if m:
+                        comps = missing.setdefault(m.group(2) or "", [])
+                        if m.group(1) not in comps:
+                            comps.append(m.group(1))
+        except OSError:
+            continue
+    failures.sort(key=lambda x: x[0])
+    return failures, missing
+
+
+def run_diagnostics(log, progress, windir=None, now=None):
     if windir is None:
         windir = os.environ.get("SystemRoot", r"C:\Windows")
 
@@ -1468,9 +1592,37 @@ def run_diagnostics(log, progress, windir=None):
             log(f"Cannot read CBS.log: {exc}")
     else:
         log("CBS.log not found.")
+    progress(70)
+
+    # --- failed Windows updates (CBS.log + recent CbsPersist_*.log) ----------
+    failures, missing = scan_update_failures(os.path.join(windir, "Logs", "CBS"), now)
+    extra = ""
+    if failures:
+        when, code, kb = failures[-1]
+        log(f"Windows update install failures in the last {UPDATE_LOG_DAYS} days: "
+            f"{len(failures)} (latest {when:%Y-%m-%d %H:%M}, error {code}, package {kb}).")
+        extra = f"; UpdateFail={code}@{when:%Y-%m-%d}"
+        langs = sorted(c for c in missing if c)
+        if missing:
+            for culture, comps in sorted(missing.items()):
+                label = culture or "language-neutral"
+                log(f"  Missing source files ({label}): " + ", ".join(comps[:4])
+                    + (f" and {len(comps) - 4} more" if len(comps) > 4 else ""))
+        if code == "0x800f081f" and langs:
+            extra += "; MissingLang=" + ",".join(langs)
+            log("  Likely cause: the update needs the original language files for "
+                + ", ".join(langs) + ", and they are missing. Fix: add that language in "
+                "Settings > Time & language > Language & region, then retry the update. "
+                "If that does not help: Settings > System > Recovery > Fix problems "
+                "using Windows Update.")
+        else:
+            log("  Retry the update. If it keeps failing: Settings > System > Recovery > "
+                "Fix problems using Windows Update (keeps your files and apps).")
+    else:
+        log(f"No failed Windows update installs recorded in the last {UPDATE_LOG_DAYS} days.")
     progress(100)
 
-    out = f"DIAG: CBS unrepairable={len(cannot)}; SetupDiag={setupdiag}"
+    out = f"DIAG: CBS unrepairable={len(cannot)}; SetupDiag={setupdiag}{extra}"
     log(out)
     return out, 0
 
@@ -2663,6 +2815,16 @@ def build_summary(results, stopped=False, cancelled=None, total=None):
             if "SetupDiag=failure" in out:
                 lines.append("• Diagnostics: a failed feature-update attempt was recorded "
                              "(SetupDiag) — details in the log/report.")
+            m = re.search(r"UpdateFail=(0x[0-9a-f]{8})@([\d-]+)", out)
+            if m:
+                lines.append(f"• Diagnostics: a Windows update FAILED to install on {m.group(2)} "
+                             f"(error {m.group(1)}).")
+                all_clean = False
+                ml = re.search(r"MissingLang=([\w,-]+)", out)
+                if ml:
+                    names = ", ".join(f"{LANG_NAMES.get(c, c)} [{c}]" for c in ml.group(1).split(","))
+                    lines.append(f"• Diagnostics: the update needs missing language files: {names}. "
+                                 "Add that language in Settings, then retry the update.")
 
     lines.append("=" * 40)
     if stopped:
@@ -7880,11 +8042,23 @@ class RepairApp(tk.Tk):
             pass
         self.after(100, self.poll)
 
+    def _update_hint(self, summary):
+        """Plain-language advice in the UI language when Diagnostics found a
+        failed Windows update (the summary itself stays English)."""
+        m = re.search(r"Windows update FAILED to install on [\d-]+ \(error (0x[0-9a-f]{8})\)", summary)
+        if not m:
+            return ""
+        ml = re.search(r"needs missing language files: (.+?)\. Add", summary)
+        if ml:
+            return self.t("hint_update_lang", langs=ml.group(1))
+        return self.t("hint_update_failed", code=m.group(1))
+
     def ask_reboot(self, summary: str, needs_reboot: bool, report):
         clean = "100% CLEAN" in summary
         stopped = "RUN STOPPED BY USER" in summary
         headline = (self.t("result_stopped") if stopped
                     else self.t("result_clean") if clean else self.t("result_issues"))
+        headline += self._update_hint(summary)
         extra = self.t("reboot_report", path=report) if report else ""
 
         if needs_reboot:
@@ -7933,4 +8107,4 @@ if __name__ == "__main__":
         relaunch_as_admin()
     app = RepairApp()
     app.mainloop()
-# END OF FILE — system_repair.py v1.24
+# END OF FILE — system_repair.py v1.25
