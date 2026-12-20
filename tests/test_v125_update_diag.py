@@ -49,9 +49,10 @@ def make_windir(cbs_lines=(), persist=None, persist_age_days=0):
         os.utime(p, (t, t))
     return root
 
-def diag(windir):
+def diag(windir, sys_lang="en-US"):
     logs = []
-    out, rc = sr.run_diagnostics(logs.append, lambda p: None, windir=windir, now=NOW)
+    out, rc = sr.run_diagnostics(logs.append, lambda p: None, windir=windir, now=NOW,
+                                 sys_lang=sys_lang)
     return out, rc, logs
 
 def summary(out):
@@ -120,6 +121,42 @@ check("0x800f0922" in h and "Fehler" in h, "the generic hint carries the error c
 for key in ("hint_update_lang", "hint_update_failed", "tip_diag"):
     for lang in ("nl", "fr", "de"):
         check(sr.tr(key, lang) != sr.tr(key, "en"), f"{key} is translated in {lang}")
+
+# ---- 8 (v1.26): base files gone -> in-place repair, not "add 80 languages" ---
+def missing_line(comp, lang):
+    return FAIL_LINES[3].replace("Windows-ID-Connected-Account-Provider-WLIDCli", comp).replace("en-GB", lang)
+
+def lang_log(langs, comps=("Comp-A", "Comp-B")):
+    return [missing_line(c, l) for l in langs for c in comps] + FAIL_LINES[-2:]
+
+MANY = [a + "-" + b for a in ("aa", "bb", "cc", "dd", "ee", "ff", "gg", "hh")
+        for b in ("AA", "BB", "CC", "DD", "EE", "FF", "GG", "HH", "II", "JJ")]
+w = make_windir(OK_LINES, persist=lang_log(MANY)); made.append(w)
+out, rc, logs = diag(w)
+text = "\n".join(logs)
+check(rc == 0 and "MissingBase=160/80" in out and "MissingLang" not in out, "80 languages: reported as missing base files")
+check(sum("Missing source files" in l for l in logs) == 1, "the log has one short line, not one per language")
+check("hh-JJ" not in text and "aa-AA" in text, "the log gives a few examples only")
+check("add that language" not in text and "Fix problems using Windows Update" in text, "the log points to the in-place repair")
+s = summary(out)
+check("base files are missing (160 files in 80 language(s))" in s and "Add that language" not in s, "the summary says the same")
+check("100% CLEAN" not in s, "missing base files break the clean verdict")
+for lang in ("en", "nl", "fr", "de"):
+    app.lang = lang
+    h = app._update_hint(s)
+    check(h == sr.tr("hint_update_base", lang).format(files="160", langs="80"), f"the dialog gives the repair advice ({lang})")
+    check(lang == "en" or sr.tr("hint_update_base", lang) != sr.tr("hint_update_base", "en"), f"hint_update_base is translated ({lang})")
+
+for langs, sys_lang, base in ((["en-GB", "nl-NL"], "en-US", False), (["en-GB", "nl-NL", "fr-FR"], "en-US", True),
+                              (["en-US"], "en-US", True), (["nl-NL"], "nl-NL", True), (["en-GB"], "", False)):
+    w = make_windir(lang_log(langs)); made.append(w)
+    out, _, _ = diag(w, sys_lang)
+    check(("MissingBase" in out) == base and ("MissingLang" in out) != base,
+          f"{','.join(langs)} missing on a {sys_lang or 'unknown'} system -> {'base files' if base else 'add the language'}")
+w = make_windir([missing_line("Comp-A", l) for l in MANY] + other); made.append(w)
+out, _, _ = diag(w)
+check("MissingBase" not in out, "another error code never gives the base-files advice")
+check(sr.system_ui_language() == "" or "-" in sr.system_ui_language(), f"the system language is readable ({sr.system_ui_language()})")
 app.destroy()
 
 for d in made:

@@ -22,3 +22,7 @@ env/
 
 # Raw source files for the wrench animation (kept local, not published)
 /Wrench/
+
+# Local working notes (never published)
+/private_notes/
+CLAUDE.local.md

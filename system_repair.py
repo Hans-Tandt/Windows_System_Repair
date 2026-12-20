@@ -123,7 +123,7 @@ except ImportError:                    # still imports on Linux for testing
     winreg = None
 
 APP_NAME    = "System Repair Assistant"
-APP_VERSION = "1.25"
+APP_VERSION = "1.26"
 APP_AUTHOR  = "Hans Tandt"
 
 # ------------------------------- theme -------------------------------------
@@ -289,6 +289,28 @@ TR = {
               "erneut versuchen (die Sprache können Sie danach wieder entfernen). Hilft das "
               "nicht: Einstellungen > System > Wiederherstellung > Probleme mit Windows "
               "Update beheben (Ihre Dateien und Apps bleiben erhalten)."},
+    "hint_update_base": {
+        "en": "\n\nA Windows update could not install because original Windows files are "
+              "missing from this PC ({files} files in {langs} language(s)). Adding languages "
+              "will not help. Fix: Settings > System > Recovery > Fix problems using Windows "
+              "Update. This reinstalls Windows and keeps your files and apps. Back up your "
+              "files first.",
+        "nl": "\n\nEen Windows-update kon niet worden geïnstalleerd omdat er originele "
+              "Windows-bestanden ontbreken op deze pc ({files} bestanden in {langs} taal/talen). "
+              "Talen toevoegen helpt niet. Oplossing: Instellingen > Systeem > Herstel > "
+              "Problemen oplossen met Windows Update. Windows wordt dan opnieuw "
+              "geïnstalleerd; uw bestanden en apps blijven behouden. Maak eerst een back-up "
+              "van uw bestanden.",
+        "fr": "\n\nUne mise à jour Windows n'a pas pu s'installer car des fichiers Windows "
+              "d'origine manquent sur ce PC ({files} fichiers dans {langs} langue(s)). Ajouter "
+              "des langues ne servira à rien. Solution : Paramètres > Système > Récupération > "
+              "Résoudre les problèmes à l'aide de Windows Update. Windows est alors réinstallé ; "
+              "vos fichiers et applications sont conservés. Sauvegardez d'abord vos fichiers.",
+        "de": "\n\nEin Windows-Update konnte nicht installiert werden, weil auf diesem PC "
+              "originale Windows-Dateien fehlen ({files} Dateien in {langs} Sprache(n)). Sprachen "
+              "hinzuzufügen hilft nicht. Lösung: Einstellungen > System > Wiederherstellung > "
+              "Probleme mit Windows Update beheben. Windows wird dabei neu installiert; Ihre "
+              "Dateien und Apps bleiben erhalten. Sichern Sie Ihre Dateien vorher."},
     "hint_update_failed": {
         "en": "\n\nA Windows update could not install (error {code}). Retry it now. If it "
               "keeps failing: Settings > System > Recovery > Fix problems using Windows "
@@ -1464,11 +1486,15 @@ def clean_temp_files(log, progress, temp_dirs=None):
 # right after the failure, so the recent persist logs are read too. A cumulative
 # update that fails with 0x800f081f (CBS_E_SOURCE_MISSING) logs one
 # "Could not find <component> ... culture '<xx-YY>'" line per missing file;
-# when those are language resources, the fix is to add that language again.
+# when those are language resources of one or two extra languages, the fix is to
+# add that language again. Missing files in more languages, or in the system's
+# own language, mean the Windows base files themselves are gone from the
+# component store: only an in-place repair brings those back.
 # ----------------------------------------------------------------------------
 
 UPDATE_LOG_DAYS = 30           # only report update failures this recent
 UPDATE_LOG_FILES = 4           # newest CbsPersist_*.log files to read
+MAX_ADDABLE_LANGS = 2          # more missing languages than this = base files gone
 
 LANG_NAMES = {
     "en-GB": "English (United Kingdom)", "en-US": "English (United States)",
@@ -1535,7 +1561,17 @@ def scan_update_failures(cbs_dir, now=None):
     return failures, missing
 
 
-def run_diagnostics(log, progress, windir=None, now=None):
+def system_ui_language():
+    """The language Windows was installed in, e.g. "en-US" ("" if unknown)."""
+    try:
+        import locale
+        lcid = ctypes.windll.kernel32.GetSystemDefaultUILanguage()
+        return locale.windows_locale.get(lcid, "").replace("_", "-")
+    except Exception:
+        return ""
+
+
+def run_diagnostics(log, progress, windir=None, now=None, sys_lang=None):
     if windir is None:
         windir = os.environ.get("SystemRoot", r"C:\Windows")
 
@@ -1603,12 +1639,28 @@ def run_diagnostics(log, progress, windir=None, now=None):
             f"{len(failures)} (latest {when:%Y-%m-%d %H:%M}, error {code}, package {kb}).")
         extra = f"; UpdateFail={code}@{when:%Y-%m-%d}"
         langs = sorted(c for c in missing if c)
-        if missing:
+        if sys_lang is None:
+            sys_lang = system_ui_language()
+        base_gone = code == "0x800f081f" and (
+            len(langs) > MAX_ADDABLE_LANGS
+            or sys_lang.lower() in [c.lower() for c in langs])
+        if base_gone:
+            total = sum(len(missing[c]) for c in langs)
+            log(f"  Missing source files: {total} in {len(langs)} language(s), for example "
+                + "; ".join(f"{missing[c][0]} ({c})" for c in langs[:3]) + ".")
+            extra += f"; MissingBase={total}/{len(langs)}"
+            log("  Likely cause: original Windows base files are missing from the component "
+                "store. Adding languages will not help. Fix: Settings > System > Recovery > "
+                "Fix problems using Windows Update (reinstalls Windows, keeps your files and "
+                "apps). Back up your files first.")
+        else:
             for culture, comps in sorted(missing.items()):
                 label = culture or "language-neutral"
                 log(f"  Missing source files ({label}): " + ", ".join(comps[:4])
                     + (f" and {len(comps) - 4} more" if len(comps) > 4 else ""))
-        if code == "0x800f081f" and langs:
+        if base_gone:
+            pass                       # the advice is already in the log
+        elif code == "0x800f081f" and langs:
             extra += "; MissingLang=" + ",".join(langs)
             log("  Likely cause: the update needs the original language files for "
                 + ", ".join(langs) + ", and they are missing. Fix: add that language in "
@@ -2820,6 +2872,11 @@ def build_summary(results, stopped=False, cancelled=None, total=None):
                 lines.append(f"• Diagnostics: a Windows update FAILED to install on {m.group(2)} "
                              f"(error {m.group(1)}).")
                 all_clean = False
+                mb = re.search(r"MissingBase=(\d+)/(\d+)", out)
+                if mb:
+                    lines.append(f"• Diagnostics: original Windows base files are missing ({mb.group(1)} "
+                                 f"files in {mb.group(2)} language(s)). Use Settings > System > Recovery > "
+                                 "Fix problems using Windows Update (keeps your files and apps).")
                 ml = re.search(r"MissingLang=([\w,-]+)", out)
                 if ml:
                     names = ", ".join(f"{LANG_NAMES.get(c, c)} [{c}]" for c in ml.group(1).split(","))
@@ -8048,6 +8105,9 @@ class RepairApp(tk.Tk):
         m = re.search(r"Windows update FAILED to install on [\d-]+ \(error (0x[0-9a-f]{8})\)", summary)
         if not m:
             return ""
+        mb = re.search(r"base files are missing \((\d+) files in (\d+) language", summary)
+        if mb:
+            return self.t("hint_update_base", files=mb.group(1), langs=mb.group(2))
         ml = re.search(r"needs missing language files: (.+?)\. Add", summary)
         if ml:
             return self.t("hint_update_lang", langs=ml.group(1))
@@ -8107,4 +8167,4 @@ if __name__ == "__main__":
         relaunch_as_admin()
     app = RepairApp()
     app.mainloop()
-# END OF FILE — system_repair.py v1.25
+# END OF FILE — system_repair.py v1.26

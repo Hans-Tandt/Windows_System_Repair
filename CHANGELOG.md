@@ -2,6 +2,12 @@
 
 All notable changes to System Repair Assistant are documented here, newest first.
 
+## v1.26 — Correct advice when Windows' base files are missing
+
+- When an update fails with 0x800f081f and files are missing in more than two languages, or in the language Windows was installed in, Diagnostics now reports that Windows' own base files are missing. It points to Settings > System > Recovery > Fix problems using Windows Update. v1.25 wrongly advised adding every one of those languages.
+- The log shows a count and three examples instead of one line per language.
+- The advice to add a language stays for one or two extra languages.
+
 ## v1.25 — Diagnostics explains failed Windows updates
 
 - Diagnostics now also finds Windows updates that failed to install in the last 30 days. It reads the current `CBS.log` and the rotated `CbsPersist_*.log` files, because Windows often moves the failure out of `CBS.log` right away.
