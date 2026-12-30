@@ -2,6 +2,13 @@
 
 All notable changes to System Repair Assistant are documented here, newest first.
 
+## v1.27 — Speed up window
+
+- New **⚡ Speed up** button: switches that turn off animations and shadows, transparency, the submenu delay, background game recording, and pictures and news in the search box. It also has a shortcut to the Startup apps page in Settings.
+- Your own settings are saved before the first change. Switching an item off, or "Put my settings back", restores exactly those values. Sign out and in again to see every change.
+- Two switches in the Debloat window now cover one more Windows setting each: tips & suggestions, and Start menu suggestions. If you had switched these on in an earlier version, they show "Windows default" until you tick them again.
+- All texts are in English, Dutch, French and German.
+
 ## v1.26 — Correct advice when Windows' base files are missing
 
 - When an update fails with 0x800f081f and files are missing in more than two languages, or in the language Windows was installed in, Diagnostics now reports that Windows' own base files are missing. It points to Settings > System > Recovery > Fix problems using Windows Update. v1.25 wrongly advised adding every one of those languages.

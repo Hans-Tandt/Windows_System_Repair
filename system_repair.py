@@ -123,7 +123,7 @@ except ImportError:                    # still imports on Linux for testing
     winreg = None
 
 APP_NAME    = "System Repair Assistant"
-APP_VERSION = "1.26"
+APP_VERSION = "1.27"
 APP_AUTHOR  = "Hans Tandt"
 
 # ------------------------------- theme -------------------------------------
@@ -555,6 +555,10 @@ TR = {
             "asking — a device you plug in downloading a companion app, or Windows silently "
             "installing promoted Store apps. Each one is a reversible on/off switch you control "
             "yourself; nothing there runs automatically.\n\n"
+            "SPEED UP\n"
+            "The ⚡ Speed up button turns off animations, transparency and other extras "
+            "that slow down an older PC. Your own settings are saved first, so you can "
+            "put them back.\n\n"
             "IS IT SAFE?\n"
             "Yes. The app only uses actions Microsoft itself recommends. It never deletes your "
             "personal files. Where it changes a setting, the change is reversible and written "
@@ -596,6 +600,10 @@ TR = {
             "bijbehorende app, of Windows installeert stilletjes gepromote Store-apps. Elke "
             "instelling is een omkeerbare aan/uit-schakelaar die u zelf bedient; niets daar "
             "gebeurt automatisch.\n\n"
+            "VERSNELLEN\n"
+            "De knop ⚡ Versnellen zet animaties, transparantie en andere extra's uit die "
+            "een oudere pc vertragen. Uw eigen instellingen worden eerst bewaard, zodat u "
+            "ze kunt terugzetten.\n\n"
             "IS ZE VEILIG?\n"
             "Ja. De app gebruikt alleen acties die Microsoft zelf aanbeveelt. Ze verwijdert nooit uw "
             "persoonlijke bestanden. Waar ze een instelling wijzigt, is de wijziging omkeerbaar en "
@@ -640,6 +648,10 @@ TR = {
             "application associée, ou Windows qui installe silencieusement des applis "
             "promues du Store. Chaque paramètre est un interrupteur réversible que vous "
             "contrôlez vous-même ; rien ne s'y exécute automatiquement.\n\n"
+            "ACCÉLÉRER\n"
+            "Le bouton ⚡ Accélérer désactive les animations, la transparence et d'autres "
+            "extras qui ralentissent un ancien PC. Vos réglages sont d'abord enregistrés, "
+            "vous pouvez donc les rétablir.\n\n"
             "EST-ELLE SÛRE ?\n"
             "Oui. L'application n'utilise que des actions recommandées par Microsoft lui-même. Elle "
             "ne supprime jamais vos fichiers personnels. Lorsqu'elle modifie un réglage, la "
@@ -684,6 +696,10 @@ TR = {
             "Gerät lädt eine zugehörige App herunter, oder Windows installiert still beworbene "
             "Store-Apps. Jede Einstellung ist ein umkehrbarer Schalter, den Sie selbst "
             "steuern; nichts läuft dort automatisch ab.\n\n"
+            "SCHNELLER\n"
+            "Die Schaltfläche ⚡ Schneller schaltet Animationen, Transparenz und andere "
+            "Extras aus, die einen älteren PC bremsen. Ihre Einstellungen werden vorher "
+            "gespeichert, sodass Sie sie wiederherstellen können.\n\n"
             "IST SIE SICHER?\n"
             "Ja. Die App verwendet nur Aktionen, die Microsoft selbst empfiehlt. Sie löscht niemals "
             "Ihre persönlichen Dateien. Wo sie eine Einstellung ändert, ist die Änderung umkehrbar "
@@ -703,6 +719,149 @@ TR = {
             "Die standardmäßig ausgeschalteten Schritte (SFC, CHKDSK, Windows Update-Reset, "
             "Suchreparatur, Defender-Schnellsuche) sind optional — schalten Sie sie nur bei Bedarf "
             "ein. SFC und CHKDSK können auf großen Festplatten viel länger dauern.")},
+    # -- Speed up panel (v1.27) ----------------------------------------------
+    "btn_speed": {
+        "en": "⚡  Speed up",
+        "nl": "⚡  Versnellen",
+        "fr": "⚡  Accélérer",
+        "de": "⚡  Schneller"},
+    "speed_title": {
+        "en": "Speed up Windows",
+        "nl": "Windows versnellen",
+        "fr": "Accélérer Windows",
+        "de": "Windows beschleunigen"},
+    "speed_intro": {
+        "en": "These switches turn off visual effects and background extras. That helps "
+              "most on an older or slower PC; on a fast PC you may notice little.\n\nYour "
+              "current settings are saved before the first change, and switching an item "
+              "off puts them back. Sign out and in again (or restart) to see every change. "
+              "Services, Windows Update and your antivirus are not touched.",
+        "nl": "Deze schakelaars zetten visuele effecten en extra's op de achtergrond uit. "
+              "Dat helpt vooral op een oudere of tragere pc; op een snelle pc merkt u er "
+              "misschien weinig van.\n\nUw huidige instellingen worden vóór de eerste "
+              "wijziging bewaard, en een schakelaar uitzetten zet ze terug. Meld u af en "
+              "weer aan (of start opnieuw op) om alle wijzigingen te zien. Services, "
+              "Windows Update en uw antivirus blijven ongemoeid.",
+        "fr": "Ces interrupteurs désactivent des effets visuels et des extras en "
+              "arrière-plan. C'est surtout utile sur un PC ancien ou lent ; sur un PC "
+              "rapide, la différence peut être faible.\n\nVos réglages actuels sont "
+              "enregistrés avant la première modification, et désactiver un élément les "
+              "rétablit. Déconnectez-vous puis reconnectez-vous (ou redémarrez) pour voir "
+              "tous les changements. Les services, Windows Update et votre antivirus ne "
+              "sont pas touchés.",
+        "de": "Diese Schalter deaktivieren visuelle Effekte und Extras im Hintergrund. Das "
+              "hilft vor allem auf einem älteren oder langsameren PC; auf einem schnellen "
+              "PC merken Sie vielleicht wenig.\n\nIhre aktuellen Einstellungen werden vor der "
+              "ersten Änderung gespeichert, und das Ausschalten eines Punkts stellt sie "
+              "wieder her. Melden Sie sich ab und wieder an (oder starten Sie neu), um alle "
+              "Änderungen zu sehen. Dienste, Windows Update und Ihr Virenschutz bleiben "
+              "unberührt."},
+    "speed_status_on": {
+        "en": "● On",
+        "nl": "● Aan",
+        "fr": "● Activé",
+        "de": "● Ein"},
+    "speed_status_off": {
+        "en": "○ Off",
+        "nl": "○ Uit",
+        "fr": "○ Désactivé",
+        "de": "○ Aus"},
+    "btn_speed_all": {
+        "en": "Turn all on",
+        "nl": "Alles inschakelen",
+        "fr": "Tout activer",
+        "de": "Alle einschalten"},
+    "btn_speed_undo": {
+        "en": "Put my settings back",
+        "nl": "Mijn instellingen terugzetten",
+        "fr": "Rétablir mes réglages",
+        "de": "Meine Einstellungen wiederherstellen"},
+    "btn_startup_apps": {
+        "en": "Open Startup apps…",
+        "nl": "Opstart-apps openen…",
+        "fr": "Applis de démarrage…",
+        "de": "Autostart-Apps öffnen…"},
+    "name_speed_animations": {
+        "en": "Turn off animations and shadows",
+        "nl": "Animaties en schaduwen uitschakelen",
+        "fr": "Désactiver les animations et les ombres",
+        "de": "Animationen und Schatten deaktivieren"},
+    "desc_speed_animations": {
+        "en": "Windows, menus and the taskbar appear at once instead of sliding or fading "
+              "in. Text stays smooth. Also turns off the desktop preview at the end of the "
+              "taskbar.",
+        "nl": "Vensters, menu's en de taakbalk verschijnen meteen in plaats van te schuiven "
+              "of te vervagen. Tekst blijft vloeiend. Zet ook het bureaubladvoorbeeld aan "
+              "het einde van de taakbalk uit.",
+        "fr": "Les fenêtres, les menus et la barre des tâches s'affichent immédiatement, "
+              "sans glissement ni fondu. Le texte reste lissé. Désactive aussi l'aperçu du "
+              "Bureau au bout de la barre des tâches.",
+        "de": "Fenster, Menüs und die Taskleiste erscheinen sofort, ohne Gleiten oder "
+              "Einblenden. Text bleibt geglättet. Schaltet auch die Desktopvorschau am Ende "
+              "der Taskleiste aus."},
+    "name_speed_transparency": {
+        "en": "Turn off transparency",
+        "nl": "Transparantie uitschakelen",
+        "fr": "Désactiver la transparence",
+        "de": "Transparenz deaktivieren"},
+    "desc_speed_transparency": {
+        "en": "The taskbar, Start menu and windows get a solid colour instead of a "
+              "see-through effect.",
+        "nl": "De taakbalk, het startmenu en vensters krijgen een effen kleur in plaats van "
+              "een doorschijnend effect.",
+        "fr": "La barre des tâches, le menu Démarrer et les fenêtres ont une couleur unie "
+              "au lieu d'un effet transparent.",
+        "de": "Taskleiste, Startmenü und Fenster erhalten eine einheitliche Farbe statt "
+              "eines durchscheinenden Effekts."},
+    "name_speed_menus": {
+        "en": "Open submenus faster",
+        "nl": "Submenu's sneller openen",
+        "fr": "Ouvrir les sous-menus plus vite",
+        "de": "Untermenüs schneller öffnen"},
+    "desc_speed_menus": {
+        "en": "Windows normally waits 0.4 seconds before it opens a submenu. This shortens "
+              "the wait to 0.05 seconds. An even shorter wait that you already set is kept.",
+        "nl": "Windows wacht normaal 0,4 seconde voordat een submenu opent. Dit verkort de "
+              "wachttijd tot 0,05 seconde. Een nog kortere wachttijd die u al had "
+              "ingesteld, blijft behouden.",
+        "fr": "Windows attend normalement 0,4 seconde avant d'ouvrir un sous-menu. Ceci "
+              "réduit l'attente à 0,05 seconde. Un délai encore plus court déjà réglé est "
+              "conservé.",
+        "de": "Windows wartet normalerweise 0,4 Sekunden, bevor ein Untermenü öffnet. Dies "
+              "verkürzt die Wartezeit auf 0,05 Sekunden. Eine bereits kürzer eingestellte "
+              "Wartezeit bleibt erhalten."},
+    "name_speed_recording": {
+        "en": "Turn off game recording",
+        "nl": "Game-opname uitschakelen",
+        "fr": "Désactiver l'enregistrement de jeux",
+        "de": "Spielaufzeichnung deaktivieren"},
+    "desc_speed_recording": {
+        "en": "Stops the Xbox Game Bar from recording in the background. Leave this off if "
+              "you record games or your screen with Win+G.",
+        "nl": "Voorkomt dat de Xbox Game Bar op de achtergrond opneemt. Laat dit uit als u "
+              "games of uw scherm opneemt met Win+G.",
+        "fr": "Empêche la Xbox Game Bar d'enregistrer en arrière-plan. Laissez ceci "
+              "désactivé si vous enregistrez vos jeux ou votre écran avec Win+G.",
+        "de": "Verhindert, dass die Xbox Game Bar im Hintergrund aufzeichnet. Lassen Sie "
+              "dies aus, wenn Sie Spiele oder den Bildschirm mit Win+G aufnehmen."},
+    "name_speed_highlights": {
+        "en": "Turn off pictures and news in the search box",
+        "nl": "Afbeeldingen en nieuws in het zoekvak uitschakelen",
+        "fr": "Désactiver les images et actualités dans la recherche",
+        "de": "Bilder und Nachrichten im Suchfeld deaktivieren"},
+    "desc_speed_highlights": {
+        "en": "Removes the daily picture and web content (\"search highlights\") from Windows "
+              "Search. Searching itself keeps working. The Search Fix step changes this "
+              "setting too.",
+        "nl": "Verwijdert de dagelijkse afbeelding en webinhoud (\"zoekhoogtepunten\") uit "
+              "Windows Zoeken. Zoeken zelf blijft werken. De stap Zoekreparatie wijzigt "
+              "deze instelling ook.",
+        "fr": "Retire l'image du jour et le contenu web de la recherche Windows. La "
+              "recherche elle-même continue de fonctionner. L'étape de réparation de la "
+              "recherche modifie aussi ce réglage.",
+        "de": "Entfernt das Tagesbild und Webinhalte aus der Windows-Suche. Die Suche "
+              "selbst funktioniert weiter. Der Schritt Suchreparatur ändert diese "
+              "Einstellung ebenfalls."},
     # -- Bloatware Prevention panel ------------------------------------------
     "debloat_title": {
         "en": "Bloatware Prevention", "nl": "Bloatware-preventie",
@@ -1889,6 +2048,8 @@ BLOAT_TOGGLES = [
         "keys": [
             ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager",
              "SubscribedContent-338389Enabled", 0),
+            ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager",
+             "SoftLandingEnabled", 0),                 # v1.27
         ],
     },
     {
@@ -1897,6 +2058,8 @@ BLOAT_TOGGLES = [
         "keys": [
             ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager",
              "SystemPaneSuggestionsEnabled", 0),
+            ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager",
+             "SubscribedContent-338388Enabled", 0),    # v1.27
         ],
     },
     {
@@ -1971,6 +2134,148 @@ def _apply_bloat_toggle(item, enable, reg_hive_fn=_reg_hive):
                     pass  # value already absent -> already at default
             finally:
                 winreg.CloseKey(key)
+
+
+# ----------------------------------------------------------------------------
+# v1.27: Speed up panel — per-user visual effects and background extras that
+# cost time on a slow PC. These are ordinary preferences, not policies, so
+# deleting a value is NOT a valid undo (unlike BLOAT_TOGGLES): the original
+# values are saved to a small JSON file before the first change, and switching
+# an item off puts exactly those back.
+#
+# Each key is (hive, subkey, value_name, type, fast_value, windows_default).
+# The default is only used when an item is switched off and there is no saved
+# original, because the setting was already on before this app touched it.
+# ----------------------------------------------------------------------------
+
+_EXPLORER = r"Software\Microsoft\Windows\CurrentVersion\Explorer"
+
+SPEED_TOGGLES = [
+    {"id": "speed_animations", "keys": [
+        ("HKCU", _EXPLORER + r"\VisualEffects", "VisualFXSetting", "dword", 3, 0),
+        ("HKCU", r"Control Panel\Desktop", "UserPreferencesMask", "binary",
+         "9012038010000000", "9e1e078012000000"),
+        ("HKCU", r"Control Panel\Desktop\WindowMetrics", "MinAnimate", "sz", "0", "1"),
+        ("HKCU", _EXPLORER + r"\Advanced", "TaskbarAnimations", "dword", 0, 1),
+        ("HKCU", _EXPLORER + r"\Advanced", "ListviewShadow", "dword", 0, 1),
+        ("HKCU", _EXPLORER + r"\Advanced", "ListviewAlphaSelect", "dword", 0, 1),
+        ("HKCU", r"Software\Microsoft\Windows\DWM", "EnableAeroPeek", "dword", 0, 1)]},
+    {"id": "speed_transparency", "keys": [
+        ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+         "EnableTransparency", "dword", 0, 1)]},
+    {"id": "speed_menus", "keys": [
+        ("HKCU", r"Control Panel\Desktop", "MenuShowDelay", "sz", "50", "400")]},
+    {"id": "speed_recording", "keys": [
+        ("HKCU", r"System\GameConfigStore", "GameDVR_Enabled", "dword", 0, 1),
+        ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\GameDVR",
+         "AppCaptureEnabled", "dword", 0, 1)]},
+    {"id": "speed_highlights", "keys": [
+        ("HKCU", r"Software\Microsoft\Windows\CurrentVersion\SearchSettings",
+         "IsDynamicSearchBoxEnabled", "dword", 0, 1)]},
+]
+
+
+def _speed_backup_path():
+    return os.path.join(os.path.dirname(_startup_baseline_path()), "speed_backup.json")
+
+
+def _load_speed_backup(path=None):
+    """{item id: {"HKCU\\...\\Value": [reg type, data] or None}}; None = was absent."""
+    import json
+    try:
+        with open(path or _speed_backup_path(), "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except FileNotFoundError:
+        return {}
+
+
+def _save_speed_backup(data, path=None):
+    """Raises on failure: nothing may be changed without a saved original."""
+    import json
+    path = path or _speed_backup_path()
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+    os.replace(path + ".tmp", path)
+
+
+def _speed_read(hive, subkey, name, reg_hive_fn):
+    """[type, data] with binary data as hex text, or None if the value is absent."""
+    try:
+        with winreg.OpenKey(reg_hive_fn(hive), subkey, 0, winreg.KEY_READ) as key:
+            data, kind = winreg.QueryValueEx(key, name)
+    except FileNotFoundError:
+        return None
+    if kind == winreg.REG_BINARY:
+        data = (data or b"").hex()
+    return [kind, data]
+
+
+def _speed_write(hive, subkey, name, value, reg_hive_fn):
+    if value is None:
+        try:
+            with winreg.OpenKey(reg_hive_fn(hive), subkey, 0, winreg.KEY_SET_VALUE) as key:
+                winreg.DeleteValue(key, name)
+        except FileNotFoundError:
+            pass
+        return
+    kind, data = value
+    if kind == winreg.REG_BINARY:
+        data = bytes.fromhex(data)
+    with winreg.CreateKeyEx(reg_hive_fn(hive), subkey, 0, winreg.KEY_SET_VALUE) as key:
+        winreg.SetValueEx(key, name, 0, kind, data)
+
+
+def _speed_typed(kind, data):
+    return [{"dword": winreg.REG_DWORD, "sz": winreg.REG_SZ,
+             "binary": winreg.REG_BINARY}[kind], data]
+
+
+def _speed_is_fast(name, current, fast):
+    if current is None:
+        return False
+    if name == "MenuShowDelay":        # already shorter than ours is fine too
+        try:
+            return int(current[1]) <= int(fast)
+        except (TypeError, ValueError):
+            return False
+    return current[1] == fast
+
+
+def _speed_toggle_applied(item, reg_hive_fn=None):
+    if winreg is None:
+        return False
+    fn = reg_hive_fn or _reg_hive
+    try:
+        return all(_speed_is_fast(name, _speed_read(hive, sub, name, fn), fast)
+                   for hive, sub, name, _kind, fast, _default in item["keys"])
+    except OSError:
+        return False
+
+
+def _apply_speed_toggle(item, enable, reg_hive_fn=None, backup_path=None):
+    """enable: save the originals (once), then write the fast values.
+    disable: put the saved originals back, then forget them."""
+    fn = reg_hive_fn or _reg_hive
+    backup = _load_speed_backup(backup_path)
+    saved = backup.get(item["id"])
+    if enable:
+        if saved is None:
+            backup[item["id"]] = {
+                f"{hive}\\{sub}\\{name}": _speed_read(hive, sub, name, fn)
+                for hive, sub, name, *_ in item["keys"]}
+            _save_speed_backup(backup, backup_path)
+        for hive, sub, name, kind, fast, _default in item["keys"]:
+            if not _speed_is_fast(name, _speed_read(hive, sub, name, fn), fast):
+                _speed_write(hive, sub, name, _speed_typed(kind, fast), fn)
+        return
+    for hive, sub, name, kind, _fast, default in item["keys"]:
+        full = f"{hive}\\{sub}\\{name}"
+        original = saved[full] if saved and full in saved else _speed_typed(kind, default)
+        _speed_write(hive, sub, name, original, fn)
+    if saved is not None:
+        del backup[item["id"]]
+        _save_speed_backup(backup, backup_path)
 
 
 def _prewarm_search(log, sleep_fn=None, keybd_event=None):
@@ -7274,7 +7579,7 @@ class RepairApp(tk.Tk):
         super().__init__()
         self.title(f"{APP_NAME}  v{APP_VERSION}")
         self.geometry("860x850")     # +60px: the wrench box grew 90px -> 150px
-        self.minsize(780, 700)
+        self.minsize(850, 700)
         self.configure(bg=BG)
 
         # window / taskbar icon (embedded PNG)
@@ -7339,21 +7644,24 @@ class RepairApp(tk.Tk):
 
         # --- header (title + status on the left, language picker on the right)
         header = tk.Frame(self, bg=BG)
-        header.pack(fill="x", padx=18, pady=(16, 6))
+        header.pack(fill="x", padx=18, pady=(12, 0))
         if self._icon:
             tk.Label(header, image=self._icon, bg=BG).pack(side="left", padx=(0, 10))
+        # packed first, so a long title can never push the buttons out of view
+        right = tk.Frame(header, bg=BG)
+        right.pack(side="right", anchor="n")
         titles = tk.Frame(header, bg=BG)
         titles.pack(side="left")
         self.title_lbl = tk.Label(titles, text=self.t("header_title"), bg=BG, fg=FG,
                                   font=("Segoe UI", 16, "bold"))
         self.title_lbl.pack(anchor="w")
-        self.step_label = tk.Label(titles, text=self.t("ready"),
+        # own full-width line: "Running step 3/11: <long name> … (45%)" does
+        # not fit next to the three buttons
+        self.step_label = tk.Label(self, text=self.t("ready"),
                                    bg=BG, fg=ACCENT, font=("Segoe UI", 10))
-        self.step_label.pack(anchor="w")
+        self.step_label.pack(anchor="w", padx=18, pady=(2, 6))
 
         # right side of the header: language picker, with Info button to its right
-        right = tk.Frame(header, bg=BG)
-        right.pack(side="right", anchor="n")
         langbox = tk.Frame(right, bg=BG)
         langbox.pack(side="left", anchor="n")
         self.lang_lbl = tk.Label(langbox, text=self.t("lang_label"), bg=BG, fg=MUTED,
@@ -7368,13 +7676,18 @@ class RepairApp(tk.Tk):
         self.info_btn = tk.Button(
             right, text=self.t("btn_info"), command=self.show_info,
             bg=PANEL, fg=FG, activebackground="#31343f", activeforeground=ACCENT,
-            relief="flat", font=("Segoe UI", 10), padx=16, pady=6, cursor="hand2")
-        self.info_btn.pack(side="left", anchor="n", padx=(10, 0), pady=(14, 0))
+            relief="flat", font=("Segoe UI", 10), padx=10, pady=6, cursor="hand2")
+        self.info_btn.pack(side="left", anchor="n", padx=(8, 0), pady=(14, 0))
         self.debloat_btn = tk.Button(
             right, text=self.t("btn_debloat"), command=self.show_debloat_panel,
             bg=PANEL, fg=FG, activebackground="#31343f", activeforeground=ACCENT,
-            relief="flat", font=("Segoe UI", 10), padx=16, pady=6, cursor="hand2")
-        self.debloat_btn.pack(side="left", anchor="n", padx=(10, 0), pady=(14, 0))
+            relief="flat", font=("Segoe UI", 10), padx=10, pady=6, cursor="hand2")
+        self.debloat_btn.pack(side="left", anchor="n", padx=(8, 0), pady=(14, 0))
+        self.speed_btn = tk.Button(
+            right, text=self.t("btn_speed"), command=self.show_speed_panel,
+            bg=PANEL, fg=FG, activebackground="#31343f", activeforeground=ACCENT,
+            relief="flat", font=("Segoe UI", 10), padx=10, pady=6, cursor="hand2")
+        self.speed_btn.pack(side="left", anchor="n", padx=(8, 0), pady=(14, 0))
 
         # thin amber accent line separating the header from the rest of the UI
         tk.Frame(self, bg=ACCENT, height=2).pack(fill="x", padx=18, pady=(0, 8))
@@ -7581,6 +7894,7 @@ class RepairApp(tk.Tk):
         self.overall_hdr_lbl.config(text=self.t("overall_hdr"))
         self.info_btn.config(text=self.t("btn_info"))
         self.debloat_btn.config(text=self.t("btn_debloat"))
+        self.speed_btn.config(text=self.t("btn_speed"))
         self.quit_btn.config(text=self.t("btn_quit"))
         self.stop_btn.config(
             text=self.t("btn_stopping" if self._stop_requested and self.running else "btn_stop"))
@@ -7694,8 +8008,28 @@ class RepairApp(tk.Tk):
         unchecking it deletes the value, restoring the real Windows default
         (not a guessed 'on' number). See BLOAT_TOGGLES for the researched,
         cross-verified settings themselves."""
+        win, inner = self._open_toggle_panel("debloat_title", "debloat_intro", [
+            ("btn_apply_safe", self._debloat_apply_all_safe),
+            ("btn_restore_defaults", self._debloat_restore_all)])
+        self._debloat_vars = {}
+        self._debloat_status_labels = {}
+        for item in BLOAT_TOGGLES:
+            applied = _bloat_toggle_applied(item)
+            var = tk.BooleanVar(value=applied)
+            self._debloat_vars[item["id"]] = var
+            _top, status_lbl = self._add_toggle_row(
+                inner, item["id"], var,
+                lambda it=item, v=var: self._on_debloat_toggle(it, v),
+                badge=(self.t("debloat_safe_badge"), GOOD) if item["safe"]
+                else (self.t("debloat_optional_badge"), MUTED))
+            self._debloat_status_labels[item["id"]] = status_lbl
+            self._set_debloat_status_label(item["id"], applied)
+
+    def _open_toggle_panel(self, title_key, intro_key, buttons):
+        """Themed window with a title, intro, button row and a scrollable
+        area for switches. Returns (window, frame to put the rows in)."""
         win = tk.Toplevel(self)
-        win.title(self.t("debloat_title"))
+        win.title(self.t(title_key))
         win.configure(bg=BG)
         win.geometry("700x780")
         win.minsize(560, 480)
@@ -7706,22 +8040,28 @@ class RepairApp(tk.Tk):
             except Exception:
                 pass
 
-        tk.Label(win, text=self.t("debloat_title"), bg=BG, fg=ACCENT,
+        tk.Label(win, text=self.t(title_key), bg=BG, fg=ACCENT,
                  font=("Segoe UI", 14, "bold")).pack(anchor="w", padx=16, pady=(14, 4))
-        tk.Label(win, text=self.t("debloat_intro"), bg=BG, fg=MUTED, font=("Segoe UI", 9),
+        tk.Label(win, text=self.t(intro_key), bg=BG, fg=MUTED, font=("Segoe UI", 9),
                  wraplength=660, justify="left").pack(anchor="w", padx=16, pady=(0, 10))
 
         bulk = tk.Frame(win, bg=BG)
         bulk.pack(fill="x", padx=16, pady=(0, 8))
-        tk.Button(bulk, text=self.t("btn_apply_safe"), command=self._debloat_apply_all_safe,
-                  bg=ACCENT, fg="#1b1d23", activebackground="#ffb840", activeforeground="#1b1d23",
-                  relief="flat", font=("Segoe UI", 9, "bold"), padx=12, pady=6,
-                  cursor="hand2").pack(side="left")
-        tk.Button(bulk, text=self.t("btn_restore_defaults"), command=self._debloat_restore_all,
-                  bg=PANEL, fg=FG, activebackground="#31343f", activeforeground=ACCENT,
-                  relief="flat", font=("Segoe UI", 9), padx=12, pady=6,
-                  cursor="hand2").pack(side="left", padx=(8, 0))
+        for i, (key, command) in enumerate(buttons):
+            main = i == 0
+            tk.Button(bulk, text=self.t(key), command=command,
+                      bg=ACCENT if main else PANEL, fg="#1b1d23" if main else FG,
+                      activebackground="#ffb840" if main else "#31343f",
+                      activeforeground="#1b1d23" if main else ACCENT, relief="flat",
+                      font=("Segoe UI", 9, "bold") if main else ("Segoe UI", 9),
+                      padx=12, pady=6, cursor="hand2").pack(side="left", padx=(0 if main else 8, 0))
 
+        # packed before the list, so a long intro can never push it out of view
+        tk.Button(win, text=self.t("btn_quit"), command=win.destroy,
+                  bg=ACCENT, fg="#1b1d23", activebackground="#ffb840",
+                  activeforeground="#1b1d23", relief="flat",
+                  font=("Segoe UI", 10, "bold"), padx=18, pady=6,
+                  cursor="hand2").pack(side="bottom", pady=(0, 14))
         body = tk.Frame(win, bg=BG)
         body.pack(fill="both", expand=True, padx=16, pady=(0, 8))
         canvas = tk.Canvas(body, bg=BG, highlightthickness=0)
@@ -7731,52 +8071,34 @@ class RepairApp(tk.Tk):
         sb.pack(side="right", fill="y")
         inner = tk.Frame(canvas, bg=BG)
         inner_id = canvas.create_window((0, 0), window=inner, anchor="nw")
-
-        def _on_inner_configure(_e=None):
-            canvas.configure(scrollregion=canvas.bbox("all"))
-        inner.bind("<Configure>", _on_inner_configure)
-
-        def _on_canvas_configure(e):
-            canvas.itemconfig(inner_id, width=e.width)
-        canvas.bind("<Configure>", _on_canvas_configure)
-
-        self._debloat_vars = {}
-        self._debloat_status_labels = {}
-        for item in BLOAT_TOGGLES:
-            row = tk.Frame(inner, bg=PANEL, padx=12, pady=10)
-            row.pack(fill="x", pady=(0, 8))
-            top = tk.Frame(row, bg=PANEL)
-            top.pack(fill="x")
-            applied = _bloat_toggle_applied(item)
-            var = tk.BooleanVar(value=applied)
-            self._debloat_vars[item["id"]] = var
-            tk.Checkbutton(
-                top, text=self.t("name_" + item["id"]), variable=var,
-                command=lambda it=item, v=var: self._on_debloat_toggle(it, v),
-                bg=PANEL, fg=FG, selectcolor=FIELD, activebackground=PANEL,
-                activeforeground=ACCENT, font=("Segoe UI", 10, "bold"),
-                anchor="w", cursor="hand2", highlightthickness=0).pack(side="left")
-            badge_text = self.t("debloat_safe_badge") if item["safe"] else self.t("debloat_optional_badge")
-            badge_color = GOOD if item["safe"] else MUTED
-            tk.Label(top, text=badge_text, bg=PANEL, fg=badge_color,
-                     font=("Segoe UI", 8, "bold")).pack(side="right")
-            # explicit, unambiguous live state — not just the checkbox itself,
-            # since "checked" next to a label describing the risky Windows
-            # BEHAVIOUR (not the protection) reads ambiguously at a glance
-            status_lbl = tk.Label(top, bg=PANEL, font=("Segoe UI", 8, "bold"))
-            status_lbl.pack(side="right", padx=(0, 10))
-            self._debloat_status_labels[item["id"]] = status_lbl
-            self._set_debloat_status_label(item["id"], applied)
-            tk.Label(row, text=self.t("desc_" + item["id"]), bg=PANEL, fg=MUTED,
-                     font=("Segoe UI", 9), wraplength=600,
-                     justify="left").pack(anchor="w", pady=(4, 0))
-
-        tk.Button(win, text=self.t("btn_quit"), command=win.destroy,
-                  bg=ACCENT, fg="#1b1d23", activebackground="#ffb840",
-                  activeforeground="#1b1d23", relief="flat",
-                  font=("Segoe UI", 10, "bold"), padx=18, pady=6,
-                  cursor="hand2").pack(pady=(0, 14))
+        inner.bind("<Configure>", lambda _e: canvas.configure(scrollregion=canvas.bbox("all")))
+        canvas.bind("<Configure>", lambda e: canvas.itemconfig(inner_id, width=e.width))
         win.bind("<Escape>", lambda _e: win.destroy())
+        return win, inner
+
+    def _add_toggle_row(self, parent, item_id, var, command, badge=None):
+        """One switch with its explanation. Returns (top row, status label)."""
+        row = tk.Frame(parent, bg=PANEL, padx=12, pady=10)
+        row.pack(fill="x", pady=(0, 8))
+        top = tk.Frame(row, bg=PANEL)
+        top.pack(fill="x")
+        tk.Checkbutton(
+            top, text=self.t("name_" + item_id), variable=var, command=command,
+            bg=PANEL, fg=FG, selectcolor=FIELD, activebackground=PANEL,
+            activeforeground=ACCENT, font=("Segoe UI", 10, "bold"),
+            anchor="w", cursor="hand2", highlightthickness=0).pack(side="left")
+        if badge:
+            tk.Label(top, text=badge[0], bg=PANEL, fg=badge[1],
+                     font=("Segoe UI", 8, "bold")).pack(side="right")
+        # explicit, unambiguous live state — not just the checkbox itself,
+        # since "checked" next to a label describing the risky Windows
+        # BEHAVIOUR (not the protection) reads ambiguously at a glance
+        status_lbl = tk.Label(top, bg=PANEL, font=("Segoe UI", 8, "bold"))
+        status_lbl.pack(side="right", padx=(0, 10))
+        tk.Label(row, text=self.t("desc_" + item_id), bg=PANEL, fg=MUTED,
+                 font=("Segoe UI", 9), wraplength=600,
+                 justify="left").pack(anchor="w", pady=(4, 0))
+        return top, status_lbl
 
     def _set_debloat_status_label(self, item_id, applied):
         lbl = self._debloat_status_labels.get(item_id)
@@ -7820,6 +8142,61 @@ class RepairApp(tk.Tk):
             if var is not None:
                 var.set(applied)
             self._set_debloat_status_label(item["id"], applied)
+
+    # ---- Speed up panel (v1.27) --------------------------------------------
+    def show_speed_panel(self):
+        """Switches for visual effects and background extras. Ticking one
+        saves the current values first; unticking puts them back."""
+        win, inner = self._open_toggle_panel("speed_title", "speed_intro", [
+            ("btn_speed_all", self._speed_apply_all),
+            ("btn_speed_undo", self._speed_undo_all),
+            ("btn_startup_apps", self._open_startup_apps)])
+        self._speed_vars = {}
+        self._speed_status_labels = {}
+        for item in SPEED_TOGGLES:
+            var = tk.BooleanVar()
+            self._speed_vars[item["id"]] = var
+            _top, self._speed_status_labels[item["id"]] = self._add_toggle_row(
+                inner, item["id"], var,
+                lambda it=item, v=var: self._speed_change([it], v.get()))
+            self._refresh_speed_row(item)
+
+    def _refresh_speed_row(self, item):
+        applied = _speed_toggle_applied(item)
+        self._speed_vars[item["id"]].set(applied)
+        self._speed_status_labels[item["id"]].config(
+            text=self.t("speed_status_on" if applied else "speed_status_off"),
+            fg=GOOD if applied else MUTED)
+
+    def _speed_change(self, items, enable):
+        error = None
+        for item in items:
+            try:
+                _apply_speed_toggle(item, enable)
+            except Exception as exc:
+                error = exc
+            self._refresh_speed_row(item)
+        if error is not None:
+            messagebox.showwarning(APP_NAME, self.t("debloat_apply_error", err=error))
+
+    def _speed_apply_all(self):
+        self._speed_change([i for i in SPEED_TOGGLES if not _speed_toggle_applied(i)], True)
+
+    def _speed_undo_all(self):
+        """Only what this app changed; settings that were already fast before
+        it ran are left alone."""
+        try:
+            saved = _load_speed_backup()
+        except (OSError, ValueError) as exc:
+            messagebox.showwarning(APP_NAME, self.t("debloat_apply_error", err=exc))
+            return
+        self._speed_change([i for i in SPEED_TOGGLES if i["id"] in saved], False)
+
+    def _open_startup_apps(self):
+        try:
+            os.startfile("ms-settings:startupapps")
+        except OSError as exc:
+            messagebox.showwarning(APP_NAME, self.t("debloat_apply_error", err=exc))
 
     def _open_report(self, path):
         try:
@@ -8167,4 +8544,4 @@ if __name__ == "__main__":
         relaunch_as_admin()
     app = RepairApp()
     app.mainloop()
-# END OF FILE — system_repair.py v1.26
+# END OF FILE — system_repair.py v1.27

@@ -3,7 +3,7 @@
 **Date:** 2026-07-05 (session close)
 **Author:** Hans Tandt (with Claude)
 **Project:** Windows one-click repair tool (Python/tkinter → single .exe)
-**Current version:** v1.25
+**Current version:** v1.27
 
 This file is written to be a self-contained handoff: a fresh session with no
 memory of this conversation should be able to read this document plus the
@@ -53,7 +53,8 @@ Original manual routine:
 | `tests\test_v120_search_service_restart.py` | v1.20 Windows Search SERVICE restart (not just the UI process): exact command order (stop wsearch → start wsearch → ~2s wait → taskkill both UI processes), the exact `net stop/start wsearch` command lines, progress milestones, log/summary wording, and that `restart=False` never touches the service at all. |
 | `tests\test_v123_wrench_frames.py` | v1.23 3D wrench: the five embedded frame sets and their counts, every frame decodes with a transparent background and a solid body, one image item on the canvas, idle sway starts on the centre frame (no jump), spin cycles and wraps, parking/colour per stop colour, the gold-to-green crossfade, `start()` integration, and that the old vector drawing is gone. |
 | `tests\test_v124_stop_button.py` | v1.24 Stop button: `RunControl` kills a real (harmless) child process and its tree, a command attached after Stop is killed at once, the Defender scanner is only killed by image name (command recorded, never run), the worker skips remaining steps, never cuts a settings step off half-way, never reports a stopped run as clean, window states (disabled idle, active during a run, 'Stopping…', reset after), confirm box, translations and Info panel in 4 languages. |
-| `tests\test_v125_update_diag.py` | v1.25 failed-update diagnostics: a 0x800f081f failure in a rotated CbsPersist log and in CBS.log (real-format lines), missing en-GB language files named, S_OK and 0x00000bc2 not counted, failures older than 30 days ignored, other error codes get generic advice, missing CBS folder handled, dialog hint in EN/NL/FR/DE. |
+| `tests\test_v125_update_diag.py` | v1.25 failed-update diagnostics: a 0x800f081f failure in a rotated CbsPersist log and in CBS.log (real-format lines), missing en-GB language files named, S_OK and 0x00000bc2 not counted, failures older than 30 days ignored, other error codes get generic advice, missing CBS folder handled, dialog hint in EN/NL/FR/DE. Extended in v1.26 with the many-languages and system-language cases. |
+| `tests\test_v127_speed_panel.py` | v1.27 Speed up window, against a scratch registry key and a temporary backup file: exact undo, failure cases, the window itself, the header fitting in 4 languages, translations. |
 | `Thio-Background-App-Notifier-master\` | Reference-only: Hans-supplied AGPLv3 C#/.NET WinForms source (not part of this app, not built/shipped) for a separate startup-service/scheduled-task watcher tool — see the v1.17 session-notes entry for what's reusable (concepts only, not code, per AGPL) if this becomes a future feature. |
 
 **Running the tests:** each file is standalone (`py tests\test_v16.py`, etc.)
@@ -1702,6 +1703,49 @@ Hans: the December 2026 cumulative update (KB5143579) kept failing with 0x800f08
   elevated); `Get-Volume` gave the real 509 GB. Use Get-Volume.
 - Tests: `test_v125_update_diag.py` (31 assertions). Whole suite: 17 files, 815 assertions.
 
+**Correction after the release (13 December 2026): the diagnosis above was incomplete.**
+- The same error can also mean that Windows' own base files are missing from the component store, in many
+  languages at once, including the language Windows was installed in. Adding a language does not help then.
+  DISM can still report 0 corruptions.
+- **Known flaw in v1.25:** in that case Diagnostics prints one line per language and advises adding all of
+  them, which is useless advice. The final dialog shows the same list.
+- **Proposed fix (built in v1.26, see below):** when components are missing in more than a couple of languages, or in the
+  system language, report "Windows' base files are missing" and point to Settings > System > Recovery > Fix
+  problems using Windows Update. Shorten the list in the log to a count and a few examples. Keep the "add this
+  language" advice only for one or two non-system languages. Add a test with a many-language log.
+- In that case, Settings > System > Recovery > Fix problems using Windows Update is the way to repair it.
+
+### v1.26 (current — correct advice when Windows' base files are missing)
+
+Built on 20 December 2026, commit e26decf. Fixes the known flaw in v1.25 described above.
+
+- When an update fails with 0x800f081f and files are missing in more than two languages, or in the language
+  Windows was installed in, Diagnostics reports that Windows' own base files are missing. It points to
+  Settings > System > Recovery > Fix problems using Windows Update.
+- The log shows a count and three examples instead of one line per language.
+- The "add this language" advice stays for one or two extra languages.
+- Tests: `test_v125_update_diag.py` extended. Whole suite: 17 files, 836 checks, all passed.
+
+### v1.27 (current — "Speed up" window)
+
+Built on 30 December 2026. Not committed or published when this was written. Idea from a batch file Hans uses.
+
+- **New "⚡ Speed up" button and window** (`SPEED_TOGGLES`, `show_speed_panel`), five switches: animations and
+  shadows, transparency, submenu delay, background game recording, pictures and news in the search box. A
+  shortcut opens the Startup apps page in Settings.
+- **Undo works differently from Debloat.** Debloat deletes its policy values. These are ordinary personal
+  settings, so the originals are saved first in `%APPDATA%\SystemRepairAssistant\speed_backup.json`, and
+  switching off restores exactly those values. If the backup cannot be written, nothing is changed.
+- "Put my settings back" only touches items with saved originals, so a setting that was already fast stays.
+- The Debloat and Speed up windows share `_open_toggle_panel` and `_add_toggle_row`.
+- **Debloat:** `SoftLandingEnabled` added to tips & suggestions, `SubscribedContent-338388Enabled` to Start menu
+  suggestions. Anyone who had these two on must tick them again.
+- **Header bug found while testing:** the French button texts pushed the new button out of the window, and long
+  status text hid the percentage. The status text now has its own line, and the minimum window size is 850x700.
+- Tests: `test_v127_speed_panel.py` (63 checks). Whole suite: 18 files, 899 checks, all passed.
+- The .exe was built with PyInstaller 6.22.2. Hans tried the transparency switch and "Put my settings back" in
+  it on his own PC, and reported that it works. The other four switches were only tested on scratch keys.
+
 ---
 
 ## 4. Design decisions worth remembering
@@ -1881,4 +1925,4 @@ built — the numeric `%` + two progress bars were kept.
   runs of the new vertical-axis version.
 
 ---
-*End of session notes — System Repair Assistant v1.7*
+*End of session notes — System Repair Assistant v1.27*

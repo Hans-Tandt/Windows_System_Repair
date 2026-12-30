@@ -23,6 +23,8 @@ You tick the boxes you want, then the tool runs them in order and shows live pro
 - **Windows Defender Quick Scan** — opt-in.
 - **Startup Watch** — read-only detection of newly auto-starting services/tasks since the last run.
 - **Diagnostics** — SetupDiag results + a CBS.log summary, read-only.
+- **Debloat window**: switches against bundled driver software, silently installed apps, tips and suggestions, update sharing with other PCs, and optional diagnostic data. Switching an item off removes the value the app wrote, so Windows uses its default again.
+- **Speed up window**: switches that turn off animations and shadows, transparency, the submenu delay, background game recording, and pictures and news in the search box. It helps most on an older or slower PC. Your own values are saved first in `%APPDATA%\SystemRepairAssistant\speed_backup.json`; switching an item off, or **Put my settings back**, restores them. Sign out and in again to see every change.
 - **Stop button** — cancel a running repair at any time. Commands are cancelled at once; steps that change settings finish first, so nothing is left half-done.
 - **Multilingual UI**: English, Nederlands, Français, Deutsch.
 - Self-elevates to Administrator (a UAC prompt appears — the tool needs admin rights to run most of these repairs).
